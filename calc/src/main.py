@@ -1,4 +1,5 @@
 from dataclasses import field
+import math
 
 import flet as ft
 
@@ -167,7 +168,38 @@ class CalculatorApp(ft.Container):
                     self.format_number(abs(float(self.result.value)))
                 )
 
+        elif data in ("10ˣ", "log₁₀", "sin", "cos", "tan"):
+            self.result.value = self.sci_calculate(data, float(self.result.value))
+            self.new_operand = True
         self.update()
+
+
+    def sci_calculate(self, func, x):
+        try:
+            if func == "10ˣ":
+                res = 10 ** x
+            elif func == "log₁₀":
+                if x <= 0:
+                    return "Error"
+                res = math.log10(x)
+            elif func == "sin":
+                res = math.sin(math.radians(x))
+            elif func == "cos":
+                res = math.cos(math.radians(x))
+            elif func == "tan":
+                if math.isclose(math.cos(math.radians(x)), 0.0, abs_tol=1e-12):
+                    return "Error"
+                res = math.tan(math.radians(x))
+            else:
+                return str(x)
+
+            if not math.isfinite(res):
+                return "Error"
+
+            res = round(res, 10)
+            return str(self.format_number(res))
+        except (ValueError, OverflowError):
+            return "Error"
 
     def format_number(self, num):
         if num % 1 == 0:
