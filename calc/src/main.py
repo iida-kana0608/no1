@@ -27,10 +27,16 @@ class ExtraActionButton(CalcButton):
 
 
 @ft.control
+class SciButton(CalcButton):
+    bgcolor: ft.Colors = ft.Colors.BLUE_GREY_700
+    color: ft.Colors = ft.Colors.WHITE
+
+
+@ft.control
 class CalculatorApp(ft.Container):
     def init(self):
         self.reset()
-        self.width = 350
+        self.width = 440  # 1列増えた分だけ少し広げて窮屈さを防ぐ
         self.bgcolor = ft.Colors.BLACK
         self.border_radius = ft.BorderRadius.all(20)
         self.padding = 20
@@ -44,48 +50,79 @@ class CalculatorApp(ft.Container):
                 ),
                 ft.Row(
                     controls=[
-                        ExtraActionButton(content="AC", on_click=self.button_clicked),
-                        ExtraActionButton(content="+/-", on_click=self.button_clicked),
-                        ExtraActionButton(content="%", on_click=self.button_clicked),
-                        ActionButton(content="/", on_click=self.button_clicked),
-                    ]
-                ),
-                ft.Row(
-                    controls=[
-                        DigitButton(content="7", on_click=self.button_clicked),
-                        DigitButton(content="8", on_click=self.button_clicked),
-                        DigitButton(content="9", on_click=self.button_clicked),
-                        ActionButton(content="*", on_click=self.button_clicked),
-                    ]
-                ),
-                ft.Row(
-                    controls=[
-                        DigitButton(content="4", on_click=self.button_clicked),
-                        DigitButton(content="5", on_click=self.button_clicked),
-                        DigitButton(content="6", on_click=self.button_clicked),
-                        ActionButton(content="-", on_click=self.button_clicked),
-                    ]
-                ),
-                ft.Row(
-                    controls=[
-                        DigitButton(content="1", on_click=self.button_clicked),
-                        DigitButton(content="2", on_click=self.button_clicked),
-                        DigitButton(content="3", on_click=self.button_clicked),
-                        ActionButton(content="+", on_click=self.button_clicked),
-                    ]
-                ),
-                ft.Row(
-                    controls=[
-                        DigitButton(
-                            content="0", expand=2, on_click=self.button_clicked
+                        # 左側：縦5つのボタン（1枠分）
+                        ft.Column(
+                            controls=[
+                                SciButton(content="10ˣ", on_click=self.button_clicked),
+                                SciButton(content="log₁₀", on_click=self.button_clicked),
+                                SciButton(content="sin", on_click=self.button_clicked),
+                                SciButton(content="cos", on_click=self.button_clicked),
+                                SciButton(content="tan", on_click=self.button_clicked),
+                            ],
+                            spacing=4,
+                            expand=1,
                         ),
-                        DigitButton(content=".", on_click=self.button_clicked),
-                        ActionButton(content="=", on_click=self.button_clicked),
-                    ]
+                        # 右側：元の電卓（4枠分 → 0のexpand=2も元の比率のまま維持される）
+                        ft.Column(
+                            controls=[
+                                ft.Row(
+                                    controls=[
+                                        ExtraActionButton(content="AC", on_click=self.button_clicked),
+                                        ExtraActionButton(content="+/-", on_click=self.button_clicked),
+                                        ExtraActionButton(content="%", on_click=self.button_clicked),
+                                        ActionButton(content="/", on_click=self.button_clicked),
+                                    ],
+                                    spacing=4,
+                                ),
+                                ft.Row(
+                                    controls=[
+                                        DigitButton(content="7", on_click=self.button_clicked),
+                                        DigitButton(content="8", on_click=self.button_clicked),
+                                        DigitButton(content="9", on_click=self.button_clicked),
+                                        ActionButton(content="*", on_click=self.button_clicked),
+                                    ],
+                                    spacing=4,
+                                ),
+                                ft.Row(
+                                    controls=[
+                                        DigitButton(content="4", on_click=self.button_clicked),
+                                        DigitButton(content="5", on_click=self.button_clicked),
+                                        DigitButton(content="6", on_click=self.button_clicked),
+                                        ActionButton(content="-", on_click=self.button_clicked),
+                                    ],
+                                    spacing=4,
+                                ),
+                                ft.Row(
+                                    controls=[
+                                        DigitButton(content="1", on_click=self.button_clicked),
+                                        DigitButton(content="2", on_click=self.button_clicked),
+                                        DigitButton(content="3", on_click=self.button_clicked),
+                                        ActionButton(content="+", on_click=self.button_clicked),
+                                    ],
+                                    spacing=4,
+                                ),
+                                ft.Row(
+                                    controls=[
+                                        DigitButton(
+                                            content="0", expand=2, on_click=self.button_clicked
+                                        ),
+                                        DigitButton(content=".", on_click=self.button_clicked),
+                                        ActionButton(content="=", on_click=self.button_clicked),
+                                    ],
+                                    spacing=4,
+                                ),
+                            ],
+                            spacing=4,
+                            expand=4,
+                        ),
+                    ],
+                    spacing=4,
+                    vertical_alignment=ft.CrossAxisAlignment.START,
                 ),
-            ]
+            ],
+            spacing=6,
         )
-
+            
     def button_clicked(self, e):
         data = e.control.content
         print(f"Button clicked with data = {data}")
